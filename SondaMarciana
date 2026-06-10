@@ -1,0 +1,72 @@
+import java.util.Scanner;
+
+class SondaMarciana {
+    void main() {
+        Scanner scanner = new Scanner(System.in);
+        double[] temperaturas = new double[10];
+        double soma = 0;
+        double max = 0;    
+        double min = 0;
+
+        System.out.println("=== Sistema de Coleta da Sonda Marciana ===");
+        System.out.println("Aguardando inserção de dados...\n");
+
+        for (int i = 0; i < temperaturas.length; i++) {
+            System.out.print("Digite a " + (i + 1) + "ª temperatura: ");
+            temperaturas[i] = scanner.nextDouble();
+            soma += temperaturas[i];
+
+            if (i == 0) {
+                max = temperaturas[i];
+                min = temperaturas[i];
+            } else {
+                if (temperaturas[i] > max) max = temperaturas[i];
+                if (temperaturas[i] < min) min = temperaturas[i];
+            }
+        }
+
+        double media = soma / temperaturas.length;
+
+        System.out.println("\n===========================================");
+        System.out.println("        RELATÓRIO ESTATÍSTICO DA BASE      ");
+        System.out.println("===========================================");
+        System.out.println("Maior temperatura registrada: " + max);
+        System.out.println("Menor temperatura registrada: " + min);
+        System.out.printf("Média térmica da cratera: %.2f\n", media);
+
+        System.out.println("\n[Alerta] Temperaturas ABAIXO da média:");
+        for (int i = 0; i < temperaturas.length; i++) {
+            if (temperaturas[i] < media) {
+                System.out.println(" -> " + temperaturas[i]);
+            }
+        }
+
+        System.out.println("\n-------------------------------------------");
+        System.out.print("Digite um valor térmico para buscar nos registros: ");
+        double valorBusca = scanner.nextDouble();
+        boolean encontrado = false;
+
+        for (int i = 0; i < temperaturas.length; i++) {
+            if (temperaturas[i] == valorBusca) {
+                encontrado = true;
+                break;
+            }
+        }
+
+        if (encontrado) {
+            System.out.println(">> Status: O valor " + valorBusca + " ESTÁ presente nos registros.");
+        } else {
+            System.out.println(">> Status: O valor " + valorBusca + " NÃO foi encontrado.");
+        }
+
+        System.out.println("\n-------------------------------------------");
+        System.out.println("[Extra] Registros em ordem INVERSA à coleta:");
+        for (int i = temperaturas.length - 1; i >= 0; i--) {
+            System.out.print(temperaturas[i] + " | ");
+        }
+        System.out.println();
+
+        scanner.close();
+        System.out.println("\nTransmissão encerrada. Bom trabalho, equipe!");
+    }
+}
